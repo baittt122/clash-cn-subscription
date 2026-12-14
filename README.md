@@ -1,2 +1,86 @@
-# clash-cn-subscription
-1
+# 国内省份 Clash 订阅（自动生成）
+
+一个会自动更新的 Clash 订阅：从免费代理源拉取中国大陆代理 IP，按省份分类，生成 Clash/Mihomo 可用的配置。节点类型是 `http` / `socks5`，**不含任何翻墙节点**，仅用于国内跨省份出口测试。
+
+## 原理
+
+```
+89ip / ip3366 / geonode  ──拉取──▶  IP:端口 列表
+                                      │
+                          ipinfo.io 查归属地（省份/城市）
+                                      │
+                              按省份分组、生成 clash.yaml
+                                      │
+                     GitHub Actions 每 3 小时自动提交
+                                      │
+                       订阅 URL = raw.githubusercontent.com/.../clash.yaml
+```
+
+## 部署步骤（约 5 分钟）
+
+### 1. 创建 GitHub 仓库
+- 打开 https://github.com/new
+- 仓库名随便，例如 `cn-proxy-sub`（**建议设为 Public**，这样 raw 链接才能直接访问）
+- 不要勾选任何初始化选项，直接 Create repository
+
+### 2. 上传本目录的文件
+把这个文件夹里的**全部文件**（包括隐藏的 `.github` 目录）上传到仓库：
+
+```bash
+cd clash-cn-subscription
+git init
+git remote add origin https://github.com/你的用户名/cn-proxy-sub.git
+git add -A
+git commit -m "init"
+git branch -M main
+git push -u origin main
+```
+
+> Windows 用户如果不熟悉命令行：直接在网页上点 "uploading an existing file"，把 `generate.py`、`README.md` 拖进去；`.github/workflows/update.yml` 需要单独新建文件夹上传（网页支持拖拽文件夹）。
+
+### 3. 开启 Actions 写权限
+- 仓库页面 → **Settings** → 左侧 **Actions** → **General**
+- 找到 **Workflow permissions**，勾选 **Read and write permissions**
+- 保存
+
+### 4. 手动跑一次
+- 仓库页面 → **Actions** 标签 → 左侧选 "更新国内省份 Clash 订阅" → **Run workflow**
+- 等几十秒，跑完后仓库根目录会出现 `clash.yaml`
+
+### 5. 拿到订阅 URL
+订阅地址就是 `clash.yaml` 的 raw 链接：
+
+```
+https://raw.githubusercontent.com/你的用户名/cn-proxy-sub/main/clash.yaml
+```
+
+把它填进 Clash Verge / ClashX Meta / FlClash / OpenClash 的「订阅链接」即可。客户端里会看到：
+
+- **🇨🇳 选省份** —— 顶层策略组，里面按省份列节点，选哪个省就走哪个省出口
+- **📍 山东 / 📍 福建 / ...** —— 每个省一个组，组内是该省的具体节点
+- **🚀 自动测速** —— 用百度测延迟，自动选最快的国内节点
+
+## 自动更新
+
+GitHub Actions 里设了 cron `0 */3 * * *`，每 3 小时（UTC）自动重新拉取、重新生成、自动提交。你只需在 Clash 里开启「订阅自动更新」，节点就会保持最新。
+
+想改频率：编辑 `.github/workflows/update.yml` 里的 cron 表达式。
+
+## 可调参数
+
+在 `generate.py` 顶部或 workflow 的 `env` 里改：
+
+| 参数 | 含义 | 默认 |
+|---|---|---|
+| `NUM_PER_SOURCE` | 每个源拉取数量 | 100 |
+| `MAX_PER_PROVINCE` | 每省最多保留节点数 | 40 |
+| `MIN_PER_PROVINCE` | 少于几个节点不建省份组 | 1 |
+| `GEO_API` | 归属地接口 `ip-api` / `ipinfo` | ip-api |
+| `TEST_URL` | 自动测速用的地址 | 百度 generate_204 |
+
+## 重要提醒
+
+1. **免费代理质量有限**：存活时间通常 10-30 分钟，有效率 20%-30%，且多数是机房 IP。订阅里的节点随时可能失效，Clash 测速会帮你筛出当前能用的。这不是稳定生产力方案，适合测试、临时验证场景。
+2. **大陆省份判定依赖归属数据库**：极少数 IP 会被标成"未知"而被过滤掉，属正常现象。
+3. **仅供合法测试使用**：免费代理来自公开来源，请勿用于任何违法用途。
+4. **仓库设 Public**：Private 仓库的 raw 链接需要 token，Clash 无法直接拉取。如果不希望公开，可改用 Gist 或自建图床托管 `clash.yaml`。

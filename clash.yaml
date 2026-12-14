@@ -1,0 +1,268 @@
+# Clash / Mihomo 国内省份代理订阅
+# 自动生成时间: 2026-12-14 11:35:01 UTC+8
+# 节点总数: 34  省份数: 9
+# 本订阅仅包含中国大陆省份出口的 HTTP/SOCKS5 代理，不含任何翻墙节点
+
+port: 7890
+socks-port: 7891
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+
+proxies:
+  - name: "上海-Shanghai-01"
+    type: http
+    server: 139.196.151.191
+    port: 3333
+  - name: "北京-Beijing-01"
+    type: http
+    server: 159.226.227.118
+    port: 80
+  - name: "北京-Beijing-02"
+    type: http
+    server: 47.92.239.69
+    port: 8081
+  - name: "北京-Beijing-03"
+    type: http
+    server: 43.138.20.156
+    port: 80
+  - name: "安徽-Hefei-01"
+    type: http
+    server: 117.57.92.228
+    port: 8089
+  - name: "安徽-Hefei-02"
+    type: http
+    server: 117.57.93.94
+    port: 8089
+  - name: "安徽-Hefei-03"
+    type: http
+    server: 223.247.46.104
+    port: 8089
+  - name: "安徽-Hefei-04"
+    type: http
+    server: 117.71.133.143
+    port: 8089
+  - name: "安徽-Hefei-05"
+    type: http
+    server: 183.164.242.191
+    port: 8089
+  - name: "安徽-Hefei-06"
+    type: http
+    server: 117.57.93.124
+    port: 8089
+  - name: "安徽-Hefei-07"
+    type: http
+    server: 117.71.149.4
+    port: 8089
+  - name: "安徽-Hefei-08"
+    type: http
+    server: 114.106.135.53
+    port: 8089
+  - name: "安徽-Hefei-09"
+    type: http
+    server: 36.6.144.21
+    port: 8089
+  - name: "安徽-Hefei-10"
+    type: http
+    server: 114.106.134.239
+    port: 8089
+  - name: "安徽-Hefei-11"
+    type: http
+    server: 223.247.46.95
+    port: 8089
+  - name: "安徽-Hefei-12"
+    type: http
+    server: 117.57.92.109
+    port: 8089
+  - name: "安徽-Hefei-13"
+    type: http
+    server: 117.69.191.60
+    port: 41122
+  - name: "安徽-Hefei-14"
+    type: http
+    server: 183.164.242.215
+    port: 8089
+  - name: "安徽-Hefei-15"
+    type: http
+    server: 114.106.172.19
+    port: 8089
+  - name: "山东-Jinan-01"
+    type: http
+    server: 113.121.43.198
+    port: 9999
+  - name: "广东-Shenzhen-01"
+    type: http
+    server: 47.106.144.184
+    port: 7890
+  - name: "江苏-Nanjing-01"
+    type: http
+    server: 114.232.110.232
+    port: 8089
+  - name: "江苏-Nanjing-02"
+    type: http
+    server: 114.231.45.243
+    port: 8089
+  - name: "江苏-Nanjing-03"
+    type: http
+    server: 114.231.45.234
+    port: 8089
+  - name: "江苏-Nanjing-04"
+    type: http
+    server: 114.232.109.76
+    port: 8089
+  - name: "江苏-Nanjing-05"
+    type: http
+    server: 114.231.45.121
+    port: 8888
+  - name: "江苏-Nanjing-06"
+    type: http
+    server: 114.231.82.64
+    port: 8089
+  - name: "河北-Shijiazhuang-01"
+    type: http
+    server: 123.182.58.198
+    port: 8089
+  - name: "浙江-Hangzhou-01"
+    type: http
+    server: 121.40.110.242
+    port: 80
+  - name: "浙江-Hangzhou-02"
+    type: http
+    server: 60.188.5.148
+    port: 80
+  - name: "浙江-Hangzhou-03"
+    type: http
+    server: 112.124.33.235
+    port: 80
+  - name: "浙江-Hangzhou-04"
+    type: http
+    server: 101.37.80.123
+    port: 80
+  - name: "湖南-Changsha-01"
+    type: http
+    server: 113.223.213.186
+    port: 8089
+  - name: "湖南-Changsha-02"
+    type: http
+    server: 113.223.213.179
+    port: 8089
+
+proxy-groups:
+  - name: "🚀 自动测速"
+    type: url-test
+    url: http://www.baidu.com/generate_204
+    interval: 300
+    proxies:
+      - "上海-Shanghai-01"
+      - "北京-Beijing-01"
+      - "北京-Beijing-02"
+      - "北京-Beijing-03"
+      - "安徽-Hefei-01"
+      - "安徽-Hefei-02"
+      - "安徽-Hefei-03"
+      - "安徽-Hefei-04"
+      - "安徽-Hefei-05"
+      - "安徽-Hefei-06"
+      - "安徽-Hefei-07"
+      - "安徽-Hefei-08"
+      - "安徽-Hefei-09"
+      - "安徽-Hefei-10"
+      - "安徽-Hefei-11"
+      - "安徽-Hefei-12"
+      - "安徽-Hefei-13"
+      - "安徽-Hefei-14"
+      - "安徽-Hefei-15"
+      - "山东-Jinan-01"
+      - "广东-Shenzhen-01"
+      - "江苏-Nanjing-01"
+      - "江苏-Nanjing-02"
+      - "江苏-Nanjing-03"
+      - "江苏-Nanjing-04"
+      - "江苏-Nanjing-05"
+      - "江苏-Nanjing-06"
+      - "河北-Shijiazhuang-01"
+      - "浙江-Hangzhou-01"
+      - "浙江-Hangzhou-02"
+      - "浙江-Hangzhou-03"
+      - "浙江-Hangzhou-04"
+      - "湖南-Changsha-01"
+      - "湖南-Changsha-02"
+  - name: "📍 上海"
+    type: select
+    proxies:
+      - "上海-Shanghai-01"
+  - name: "📍 北京"
+    type: select
+    proxies:
+      - "北京-Beijing-01"
+      - "北京-Beijing-02"
+      - "北京-Beijing-03"
+  - name: "📍 安徽"
+    type: select
+    proxies:
+      - "安徽-Hefei-01"
+      - "安徽-Hefei-02"
+      - "安徽-Hefei-03"
+      - "安徽-Hefei-04"
+      - "安徽-Hefei-05"
+      - "安徽-Hefei-06"
+      - "安徽-Hefei-07"
+      - "安徽-Hefei-08"
+      - "安徽-Hefei-09"
+      - "安徽-Hefei-10"
+      - "安徽-Hefei-11"
+      - "安徽-Hefei-12"
+      - "安徽-Hefei-13"
+      - "安徽-Hefei-14"
+      - "安徽-Hefei-15"
+  - name: "📍 山东"
+    type: select
+    proxies:
+      - "山东-Jinan-01"
+  - name: "📍 广东"
+    type: select
+    proxies:
+      - "广东-Shenzhen-01"
+  - name: "📍 江苏"
+    type: select
+    proxies:
+      - "江苏-Nanjing-01"
+      - "江苏-Nanjing-02"
+      - "江苏-Nanjing-03"
+      - "江苏-Nanjing-04"
+      - "江苏-Nanjing-05"
+      - "江苏-Nanjing-06"
+  - name: "📍 河北"
+    type: select
+    proxies:
+      - "河北-Shijiazhuang-01"
+  - name: "📍 浙江"
+    type: select
+    proxies:
+      - "浙江-Hangzhou-01"
+      - "浙江-Hangzhou-02"
+      - "浙江-Hangzhou-03"
+      - "浙江-Hangzhou-04"
+  - name: "📍 湖南"
+    type: select
+    proxies:
+      - "湖南-Changsha-01"
+      - "湖南-Changsha-02"
+  - name: "🇨🇳 选省份"
+    type: select
+    proxies:
+      - "🚀 自动测速"
+      - "📍 上海"
+      - "📍 北京"
+      - "📍 安徽"
+      - "📍 山东"
+      - "📍 广东"
+      - "📍 江苏"
+      - "📍 河北"
+      - "📍 浙江"
+      - "📍 湖南"
+      - DIRECT
+
+rules:
+  - MATCH,🇨🇳 选省份
