@@ -1,0 +1,45 @@
+name: 更新国内省份 Clash 订阅
+
+on:
+  schedule:
+    # 每 3 小时更新一次（UTC 时间）。可按需调整 cron
+    - cron: "0 */3 * * *"
+  workflow_dispatch:  # 允许在 Actions 页面手动点击触发
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 生成订阅配置
+        env:
+          NUM_PER_SOURCE: "100"
+          MAX_PER_PROVINCE: "40"
+          # GitHub Actions 境外出口下 ip-api 批量接口可用且免费额度大
+          # 若某次失败脚本会自动回退到 ipinfo.io
+          GEO_API: "ip-api"
+        run: python generate.py
+
+      - name: 提交生成的文件
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add clash.yaml
+          if git diff --cached --quiet; then
+            echo "配置无变化，跳过提交"
+          else
+            git commit -m "chore: 自动更新国内省份代理订阅 $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push
+          fi
