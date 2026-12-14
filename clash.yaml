@@ -1,0 +1,656 @@
+# Clash / Mihomo 国内省份代理订阅
+# 自动生成时间: 2026-12-14 13:50:05 UTC+8
+# 节点总数: 97  省份数: 11
+# TCP 预检存活 391 个节点
+# 本订阅仅包含中国大陆省份出口的 HTTP/SOCKS5 代理，不含任何翻墙节点
+
+port: 7890
+socks-port: 7891
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+
+proxies:
+  - name: "Taichung-Taichung-01"
+    type: http
+    server: 182.155.187.152
+    port: 8123
+  - name: "Taichung-Taichung-02"
+    type: http
+    server: 182.155.39.31
+    port: 8123
+  - name: "上海-Shanghai-01"
+    type: http
+    server: 58.220.95.32
+    port: 10174
+  - name: "北京-Beijing-01"
+    type: http
+    server: 112.17.16.218
+    port: 80
+  - name: "北京-Beijing-02"
+    type: http
+    server: 112.17.16.168
+    port: 80
+  - name: "北京-Beijing-03"
+    type: http
+    server: 123.57.1.78
+    port: 1081
+  - name: "北京-Beijing-04"
+    type: http
+    server: 112.17.16.230
+    port: 80
+  - name: "北京-Beijing-05"
+    type: http
+    server: 112.17.16.252
+    port: 80
+  - name: "北京-Beijing-06"
+    type: http
+    server: 112.17.16.227
+    port: 80
+  - name: "北京-Beijing-07"
+    type: http
+    server: 112.17.16.156
+    port: 80
+  - name: "北京-Beijing-08"
+    type: http
+    server: 159.226.227.78
+    port: 80
+  - name: "北京-Beijing-09"
+    type: http
+    server: 118.186.63.71
+    port: 80
+  - name: "北京-Beijing-10"
+    type: http
+    server: 112.17.16.238
+    port: 80
+  - name: "北京-Beijing-11"
+    type: http
+    server: 112.17.16.181
+    port: 80
+  - name: "北京-Beijing-12"
+    type: http
+    server: 123.57.1.16
+    port: 8029
+  - name: "北京-Beijing-13"
+    type: http
+    server: 112.17.16.239
+    port: 80
+  - name: "北京-Beijing-14"
+    type: http
+    server: 112.17.16.216
+    port: 80
+  - name: "北京-Beijing-15"
+    type: http
+    server: 112.17.16.180
+    port: 80
+  - name: "北京-Beijing-16"
+    type: http
+    server: 43.138.61.219
+    port: 80
+  - name: "北京-Beijing-17"
+    type: http
+    server: 123.57.200.60
+    port: 8888
+  - name: "山东-Linyi-01"
+    type: http
+    server: 140.249.88.102
+    port: 80
+  - name: "广东-Shenzhen-01"
+    type: http
+    server: 120.77.215.57
+    port: 80
+  - name: "广东-Guangzhou-02"
+    type: http
+    server: 183.236.6.190
+    port: 80
+  - name: "广东-Guangzhou-03"
+    type: http
+    server: 8.134.136.224
+    port: 8080
+  - name: "广东-Shenzhen-04"
+    type: http
+    server: 120.79.7.173
+    port: 3128
+  - name: "广东-Guangzhou-05"
+    type: http
+    server: 121.37.201.60
+    port: 10000
+  - name: "广东-Shenzhen-06"
+    type: http
+    server: 120.79.34.201
+    port: 30001
+  - name: "江苏-Changzhou-01"
+    type: http
+    server: 61.160.202.68
+    port: 80
+  - name: "江苏-Changzhou-02"
+    type: http
+    server: 61.160.202.42
+    port: 80
+  - name: "江苏-Changzhou-03"
+    type: http
+    server: 61.160.223.141
+    port: 7302
+  - name: "江苏-Nanjing-04"
+    type: http
+    server: 112.80.248.75
+    port: 80
+  - name: "江苏-Changzhou-05"
+    type: http
+    server: 61.160.202.72
+    port: 80
+  - name: "江苏-Changzhou-06"
+    type: http
+    server: 61.160.202.63
+    port: 80
+  - name: "河北-Handan-01"
+    type: http
+    server: 60.5.254.19
+    port: 8080
+  - name: "河北-Zhangjiakou-02"
+    type: http
+    server: 123.182.58.128
+    port: 8089
+  - name: "河北-Langfang-03"
+    type: http
+    server: 221.194.146.138
+    port: 80
+  - name: "浙江-Hangzhou-01"
+    type: http
+    server: 121.40.250.199
+    port: 80
+  - name: "浙江-Hangzhou-02"
+    type: http
+    server: 121.41.99.161
+    port: 80
+  - name: "浙江-Hangzhou-03"
+    type: http
+    server: 121.40.98.50
+    port: 80
+  - name: "浙江-Hangzhou-04"
+    type: http
+    server: 121.43.150.139
+    port: 80
+  - name: "浙江-Hangzhou-05"
+    type: http
+    server: 101.37.81.34
+    port: 80
+  - name: "浙江-Hangzhou-06"
+    type: http
+    server: 114.55.176.250
+    port: 80
+  - name: "浙江-Hangzhou-07"
+    type: http
+    server: 121.40.249.227
+    port: 80
+  - name: "浙江-Hangzhou-08"
+    type: http
+    server: 120.26.94.16
+    port: 80
+  - name: "浙江-Hangzhou-09"
+    type: http
+    server: 47.96.150.116
+    port: 80
+  - name: "浙江-Hangzhou-10"
+    type: http
+    server: 121.199.79.128
+    port: 80
+  - name: "浙江-Hangzhou-11"
+    type: http
+    server: 101.37.16.52
+    port: 80
+  - name: "浙江-Hangzhou-12"
+    type: http
+    server: 116.62.35.65
+    port: 80
+  - name: "浙江-Hangzhou-13"
+    type: http
+    server: 47.96.252.3
+    port: 80
+  - name: "浙江-Hangzhou-14"
+    type: http
+    server: 121.43.234.89
+    port: 80
+  - name: "浙江-Hangzhou-15"
+    type: http
+    server: 120.26.12.158
+    port: 80
+  - name: "浙江-Hangzhou-16"
+    type: http
+    server: 47.98.100.142
+    port: 80
+  - name: "浙江-Hangzhou-17"
+    type: http
+    server: 121.199.79.126
+    port: 80
+  - name: "浙江-Hangzhou-18"
+    type: http
+    server: 47.96.42.206
+    port: 80
+  - name: "浙江-Hangzhou-19"
+    type: http
+    server: 118.178.239.78
+    port: 80
+  - name: "浙江-Hangzhou-20"
+    type: http
+    server: 120.55.75.109
+    port: 80
+  - name: "浙江-Hangzhou-21"
+    type: http
+    server: 120.55.87.160
+    port: 80
+  - name: "浙江-Hangzhou-22"
+    type: http
+    server: 47.98.170.108
+    port: 80
+  - name: "浙江-Hangzhou-23"
+    type: http
+    server: 47.99.139.203
+    port: 80
+  - name: "浙江-Hangzhou-24"
+    type: http
+    server: 118.31.105.4
+    port: 80
+  - name: "浙江-Hangzhou-25"
+    type: http
+    server: 121.40.217.37
+    port: 80
+  - name: "浙江-Hangzhou-26"
+    type: http
+    server: 120.55.37.254
+    port: 80
+  - name: "浙江-Hangzhou-27"
+    type: http
+    server: 114.55.179.125
+    port: 80
+  - name: "浙江-Hangzhou-28"
+    type: http
+    server: 101.37.21.44
+    port: 80
+  - name: "浙江-Hangzhou-29"
+    type: http
+    server: 112.124.33.249
+    port: 80
+  - name: "浙江-Hangzhou-30"
+    type: http
+    server: 47.97.10.190
+    port: 80
+  - name: "浙江-Hangzhou-31"
+    type: http
+    server: 118.178.239.120
+    port: 80
+  - name: "浙江-Hangzhou-32"
+    type: http
+    server: 101.37.18.160
+    port: 80
+  - name: "浙江-Hangzhou-33"
+    type: http
+    server: 120.55.87.91
+    port: 80
+  - name: "浙江-Hangzhou-34"
+    type: http
+    server: 121.43.101.242
+    port: 80
+  - name: "浙江-Hangzhou-35"
+    type: http
+    server: 121.43.101.121
+    port: 80
+  - name: "浙江-Hangzhou-36"
+    type: http
+    server: 114.55.179.229
+    port: 80
+  - name: "浙江-Hangzhou-37"
+    type: http
+    server: 120.55.241.19
+    port: 80
+  - name: "浙江-Hangzhou-38"
+    type: http
+    server: 121.40.142.117
+    port: 80
+  - name: "浙江-Hangzhou-39"
+    type: http
+    server: 121.43.35.182
+    port: 80
+  - name: "浙江-Hangzhou-40"
+    type: http
+    server: 120.26.12.168
+    port: 80
+  - name: "浙江-Hangzhou-41"
+    type: http
+    server: 120.26.217.192
+    port: 80
+  - name: "浙江-Shaoxing-42"
+    type: http
+    server: 115.239.234.43
+    port: 7302
+  - name: "浙江-Hangzhou-43"
+    type: http
+    server: 121.40.156.125
+    port: 80
+  - name: "浙江-Hangzhou-44"
+    type: http
+    server: 121.41.87.128
+    port: 80
+  - name: "浙江-Hangzhou-45"
+    type: http
+    server: 112.124.4.201
+    port: 80
+  - name: "浙江-Hangzhou-46"
+    type: http
+    server: 120.26.12.211
+    port: 80
+  - name: "浙江-Hangzhou-47"
+    type: http
+    server: 47.97.10.28
+    port: 80
+  - name: "浙江-Hangzhou-48"
+    type: http
+    server: 121.43.34.98
+    port: 80
+  - name: "浙江-Hangzhou-49"
+    type: http
+    server: 121.40.160.199
+    port: 80
+  - name: "浙江-Hangzhou-50"
+    type: http
+    server: 118.31.112.32
+    port: 80
+  - name: "浙江-Hangzhou-51"
+    type: http
+    server: 121.40.170.78
+    port: 80
+  - name: "浙江-Hangzhou-52"
+    type: http
+    server: 118.31.168.16
+    port: 80
+  - name: "浙江-Hangzhou-53"
+    type: http
+    server: 116.62.238.186
+    port: 80
+  - name: "湖南-Hengyang-01"
+    type: http
+    server: 113.223.214.30
+    port: 8089
+  - name: "贵州-Guiyang-01"
+    type: http
+    server: 116.63.130.30
+    port: 31328
+  - name: "贵州-Guiyang-02"
+    type: http
+    server: 122.9.131.161
+    port: 1080
+  - name: "贵州-Guiyang-03"
+    type: http
+    server: 122.9.151.210
+    port: 8080
+  - name: "香港-Hong Kong-01"
+    type: http
+    server: 8.210.221.30
+    port: 80
+  - name: "香港-Hong Kong-02"
+    type: http
+    server: 47.243.92.199
+    port: 3128
+  - name: "香港-Hong Kong-03"
+    type: http
+    server: 47.243.50.83
+    port: 80
+  - name: "香港-Hong Kong-04"
+    type: http
+    server: 218.255.187.60
+    port: 80
+
+proxy-groups:
+  - name: "🚀 自动测速"
+    type: url-test
+    url: http://www.baidu.com/generate_204
+    interval: 300
+    tolerance: 150
+    proxies:
+      - "Taichung-Taichung-01"
+      - "Taichung-Taichung-02"
+      - "上海-Shanghai-01"
+      - "北京-Beijing-01"
+      - "北京-Beijing-02"
+      - "北京-Beijing-03"
+      - "北京-Beijing-04"
+      - "北京-Beijing-05"
+      - "北京-Beijing-06"
+      - "北京-Beijing-07"
+      - "北京-Beijing-08"
+      - "北京-Beijing-09"
+      - "北京-Beijing-10"
+      - "北京-Beijing-11"
+      - "北京-Beijing-12"
+      - "北京-Beijing-13"
+      - "北京-Beijing-14"
+      - "北京-Beijing-15"
+      - "北京-Beijing-16"
+      - "北京-Beijing-17"
+      - "山东-Linyi-01"
+      - "广东-Shenzhen-01"
+      - "广东-Guangzhou-02"
+      - "广东-Guangzhou-03"
+      - "广东-Shenzhen-04"
+      - "广东-Guangzhou-05"
+      - "广东-Shenzhen-06"
+      - "江苏-Changzhou-01"
+      - "江苏-Changzhou-02"
+      - "江苏-Changzhou-03"
+      - "江苏-Nanjing-04"
+      - "江苏-Changzhou-05"
+      - "江苏-Changzhou-06"
+      - "河北-Handan-01"
+      - "河北-Zhangjiakou-02"
+      - "河北-Langfang-03"
+      - "浙江-Hangzhou-01"
+      - "浙江-Hangzhou-02"
+      - "浙江-Hangzhou-03"
+      - "浙江-Hangzhou-04"
+      - "浙江-Hangzhou-05"
+      - "浙江-Hangzhou-06"
+      - "浙江-Hangzhou-07"
+      - "浙江-Hangzhou-08"
+      - "浙江-Hangzhou-09"
+      - "浙江-Hangzhou-10"
+      - "浙江-Hangzhou-11"
+      - "浙江-Hangzhou-12"
+      - "浙江-Hangzhou-13"
+      - "浙江-Hangzhou-14"
+      - "浙江-Hangzhou-15"
+      - "浙江-Hangzhou-16"
+      - "浙江-Hangzhou-17"
+      - "浙江-Hangzhou-18"
+      - "浙江-Hangzhou-19"
+      - "浙江-Hangzhou-20"
+      - "浙江-Hangzhou-21"
+      - "浙江-Hangzhou-22"
+      - "浙江-Hangzhou-23"
+      - "浙江-Hangzhou-24"
+      - "浙江-Hangzhou-25"
+      - "浙江-Hangzhou-26"
+      - "浙江-Hangzhou-27"
+      - "浙江-Hangzhou-28"
+      - "浙江-Hangzhou-29"
+      - "浙江-Hangzhou-30"
+      - "浙江-Hangzhou-31"
+      - "浙江-Hangzhou-32"
+      - "浙江-Hangzhou-33"
+      - "浙江-Hangzhou-34"
+      - "浙江-Hangzhou-35"
+      - "浙江-Hangzhou-36"
+      - "浙江-Hangzhou-37"
+      - "浙江-Hangzhou-38"
+      - "浙江-Hangzhou-39"
+      - "浙江-Hangzhou-40"
+      - "浙江-Hangzhou-41"
+      - "浙江-Shaoxing-42"
+      - "浙江-Hangzhou-43"
+      - "浙江-Hangzhou-44"
+      - "浙江-Hangzhou-45"
+      - "浙江-Hangzhou-46"
+      - "浙江-Hangzhou-47"
+      - "浙江-Hangzhou-48"
+      - "浙江-Hangzhou-49"
+      - "浙江-Hangzhou-50"
+      - "浙江-Hangzhou-51"
+      - "浙江-Hangzhou-52"
+      - "浙江-Hangzhou-53"
+      - "湖南-Hengyang-01"
+      - "贵州-Guiyang-01"
+      - "贵州-Guiyang-02"
+      - "贵州-Guiyang-03"
+      - "香港-Hong Kong-01"
+      - "香港-Hong Kong-02"
+      - "香港-Hong Kong-03"
+      - "香港-Hong Kong-04"
+  - name: "📍 Taichung"
+    type: select
+    proxies:
+      - "Taichung-Taichung-01"
+      - "Taichung-Taichung-02"
+  - name: "📍 上海"
+    type: select
+    proxies:
+      - "上海-Shanghai-01"
+  - name: "📍 北京"
+    type: select
+    proxies:
+      - "北京-Beijing-01"
+      - "北京-Beijing-02"
+      - "北京-Beijing-03"
+      - "北京-Beijing-04"
+      - "北京-Beijing-05"
+      - "北京-Beijing-06"
+      - "北京-Beijing-07"
+      - "北京-Beijing-08"
+      - "北京-Beijing-09"
+      - "北京-Beijing-10"
+      - "北京-Beijing-11"
+      - "北京-Beijing-12"
+      - "北京-Beijing-13"
+      - "北京-Beijing-14"
+      - "北京-Beijing-15"
+      - "北京-Beijing-16"
+      - "北京-Beijing-17"
+  - name: "📍 山东"
+    type: select
+    proxies:
+      - "山东-Linyi-01"
+  - name: "📍 广东"
+    type: select
+    proxies:
+      - "广东-Shenzhen-01"
+      - "广东-Guangzhou-02"
+      - "广东-Guangzhou-03"
+      - "广东-Shenzhen-04"
+      - "广东-Guangzhou-05"
+      - "广东-Shenzhen-06"
+  - name: "📍 江苏"
+    type: select
+    proxies:
+      - "江苏-Changzhou-01"
+      - "江苏-Changzhou-02"
+      - "江苏-Changzhou-03"
+      - "江苏-Nanjing-04"
+      - "江苏-Changzhou-05"
+      - "江苏-Changzhou-06"
+  - name: "📍 河北"
+    type: select
+    proxies:
+      - "河北-Handan-01"
+      - "河北-Zhangjiakou-02"
+      - "河北-Langfang-03"
+  - name: "📍 浙江"
+    type: select
+    proxies:
+      - "浙江-Hangzhou-01"
+      - "浙江-Hangzhou-02"
+      - "浙江-Hangzhou-03"
+      - "浙江-Hangzhou-04"
+      - "浙江-Hangzhou-05"
+      - "浙江-Hangzhou-06"
+      - "浙江-Hangzhou-07"
+      - "浙江-Hangzhou-08"
+      - "浙江-Hangzhou-09"
+      - "浙江-Hangzhou-10"
+      - "浙江-Hangzhou-11"
+      - "浙江-Hangzhou-12"
+      - "浙江-Hangzhou-13"
+      - "浙江-Hangzhou-14"
+      - "浙江-Hangzhou-15"
+      - "浙江-Hangzhou-16"
+      - "浙江-Hangzhou-17"
+      - "浙江-Hangzhou-18"
+      - "浙江-Hangzhou-19"
+      - "浙江-Hangzhou-20"
+      - "浙江-Hangzhou-21"
+      - "浙江-Hangzhou-22"
+      - "浙江-Hangzhou-23"
+      - "浙江-Hangzhou-24"
+      - "浙江-Hangzhou-25"
+      - "浙江-Hangzhou-26"
+      - "浙江-Hangzhou-27"
+      - "浙江-Hangzhou-28"
+      - "浙江-Hangzhou-29"
+      - "浙江-Hangzhou-30"
+      - "浙江-Hangzhou-31"
+      - "浙江-Hangzhou-32"
+      - "浙江-Hangzhou-33"
+      - "浙江-Hangzhou-34"
+      - "浙江-Hangzhou-35"
+      - "浙江-Hangzhou-36"
+      - "浙江-Hangzhou-37"
+      - "浙江-Hangzhou-38"
+      - "浙江-Hangzhou-39"
+      - "浙江-Hangzhou-40"
+      - "浙江-Hangzhou-41"
+      - "浙江-Shaoxing-42"
+      - "浙江-Hangzhou-43"
+      - "浙江-Hangzhou-44"
+      - "浙江-Hangzhou-45"
+      - "浙江-Hangzhou-46"
+      - "浙江-Hangzhou-47"
+      - "浙江-Hangzhou-48"
+      - "浙江-Hangzhou-49"
+      - "浙江-Hangzhou-50"
+      - "浙江-Hangzhou-51"
+      - "浙江-Hangzhou-52"
+      - "浙江-Hangzhou-53"
+  - name: "📍 湖南"
+    type: select
+    proxies:
+      - "湖南-Hengyang-01"
+  - name: "📍 贵州"
+    type: select
+    proxies:
+      - "贵州-Guiyang-01"
+      - "贵州-Guiyang-02"
+      - "贵州-Guiyang-03"
+  - name: "📍 香港"
+    type: select
+    proxies:
+      - "香港-Hong Kong-01"
+      - "香港-Hong Kong-02"
+      - "香港-Hong Kong-03"
+      - "香港-Hong Kong-04"
+  - name: "🇨🇳 选省份"
+    type: select
+    proxies:
+      - "🚀 自动测速"
+      - "📍 Taichung"
+      - "📍 上海"
+      - "📍 北京"
+      - "📍 山东"
+      - "📍 广东"
+      - "📍 江苏"
+      - "📍 河北"
+      - "📍 浙江"
+      - "📍 湖南"
+      - "📍 贵州"
+      - "📍 香港"
+      - DIRECT
+
+rules:
+  - MATCH,🇨🇳 选省份
