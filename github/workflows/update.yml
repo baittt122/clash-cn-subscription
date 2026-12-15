@@ -2,8 +2,8 @@ name: 更新国内省份 Clash 订阅
 
 on:
   schedule:
-    # 每 3 小时更新一次（UTC 时间）。可按需调整 cron
-    - cron: "0 */3 * * *"
+    # 每 6 小时更新一次。站大爷有频率限制，不宜太频繁
+    - cron: "0 */6 * * *"
   workflow_dispatch:  # 允许在 Actions 页面手动点击触发
   push:
     branches: [main, master]
@@ -25,15 +25,14 @@ jobs:
 
       - name: 生成订阅配置
         env:
-          # 大池子：89ip 单次可返回 3000+，国内节点基数小，必须放大
-          NUM_PER_SOURCE: "3000"
-          MAX_PER_PROVINCE: "60"
-          # GitHub Actions 是境外出口，不能开 TCP 预检：
-          # 很多国内代理拒绝境外 IP，境外探测会把国内能用的节点误杀。
-          # 这里关闭预检、保留全部节点，靠客户端 url-test 自动测速选活节点。
-          LIVE_CHECK: "0"
-          # 归属地接口：ip2location.io 免 token、无限流；失败脚本会自动回退
-          GEO_API: "ip2location"
+          # 站大爷按省份抓取，页面自带省份/协议，无需查归属地
+          PROVINCES: "shandong,fujian,guangdong,shanghai,zhejiang,jiangsu,sichuan,henan,hebei,jilin,liaoning"
+          MAX_PER_PROVINCE: "25"
+          # 只保留响应时间 1 秒内的节点（站大爷筛选参数 sleep=1）
+          SLEEP: "1"
+          MAX_RESP_MS: "1000"
+          # 不要北京节点
+          EXCLUDE_PROVINCES: "北京"
         run: python generate.py
 
       - name: 提交生成的文件
