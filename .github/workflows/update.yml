@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # 完整历史，否则推到 Gitee 会报 shallow update not allowed
 
       - name: 设置 Python
         uses: actions/setup-python@v5
