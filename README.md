@@ -22,7 +22,7 @@
                                       │
                               生成 clash.yaml
                                       │
-                     GitHub Actions 每 6 小时自动提交
+                     GitHub Actions 每 1 小时自动提交
                                       │
                        订阅 URL = raw.githubusercontent.com/.../clash.yaml
 ```
@@ -67,7 +67,43 @@ git push -u origin main
 https://raw.githubusercontent.com/你的用户名/cn-proxy-sub/main/clash.yaml
 ```
 
-把它填进 Clash Verge / ClashX Meta / FlClash / OpenClash 的「订阅链接」即可。客户端里会看到：
+把它填进 Clash Verge / ClashX Meta / FlClash / OpenClash 的「订阅链接」即可。**但 `raw.githubusercontent.com` 在国内经常时快时慢甚至连不上**，如果订阅更新失败，用下面的 Gitee 方案。
+
+## 国内订阅加速：Gitee 镜像（推荐）
+
+国内直连 Gitee 快且稳，推荐把订阅链接换成 Gitee 的 raw 地址。workflow 已内置**自动同步**：GitHub 生成后会把整个仓库镜像推到 Gitee，每 1 小时一次，两边始终一致。
+
+### 配置步骤（一次性的）
+
+1. **建 Gitee 仓库**：打开 https://gitee.com/repository/new ，仓库名随意（例如 `cn-proxy-sub`），设为**公开**，不要初始化 README。
+2. **生成私人令牌**：Gitee 头像 → 设置 → 私人令牌 → 生成新令牌，勾选 `projects` 权限（这样才能推送），复制令牌。
+3. **在 GitHub 仓库配两个 Secret**：GitHub 仓库 → Settings → Secrets and variables → Actions → New repository secret：
+   - `GITEE_REPO` = `你的Gitee用户名/cn-proxy-sub`
+   - `GITEE_TOKEN` = 第 2 步的令牌
+4. **去 Actions 手动 Run 一次**：跑完看日志末尾出现 `Gitee 同步完成` 即成功。
+
+之后 Gitee 仓库根目录就有了 `clash.yaml`，订阅链接填：
+
+```
+https://gitee.com/你的Gitee用户名/cn-proxy-sub/raw/main/clash.yaml
+```
+
+Clash 里把这个 URL 替换原来的 GitHub 链接即可，国内更新秒开。不配这两个 Secret 也没关系，workflow 会自动跳过同步，GitHub 那边照常生成。
+
+> 注意：Gitee 公开仓库的 raw 链接任何人可读；私人仓库 raw 链接 Clash 拉不到，务必设公开。令牌只在 GitHub Secrets 里用，不会写进代码。
+
+### 备选：不建 Gitee，直接用 GitHub 加速镜像
+
+不想折腾 Gitee 的话，也可把 raw 域名换成国内加速镜像（仓库保持公开）：
+
+```
+https://cdn.jsdelivr.net/gh/你的用户名/cn-proxy-sub@main/clash.yaml
+https://raw.gitmirror.com/你的用户名/cn-proxy-sub/main/clash.yaml
+```
+
+镜像站稳定性不如自建 Gitee，但零配置，可先试。
+
+客户端里会看到：
 
 - **🇨🇳 选省份** —— 顶层策略组，里面按省份列节点，选哪个省就走哪个省出口
 - **📍 山东 / 📍 福建 / ...** —— 每个省一个组，组内是该省的具体节点
@@ -75,7 +111,9 @@ https://raw.githubusercontent.com/你的用户名/cn-proxy-sub/main/clash.yaml
 
 ## 自动更新
 
-GitHub Actions 里设了 cron `0 */6 * * *`，每 6 小时（UTC）自动重新抓取、重新生成、自动提交。站大爷有频率限制，不宜太频繁。你只需在 Clash 里开启「订阅自动更新」，节点就会保持最新。
+GitHub Actions 里设了 cron `0 * * * *`，每 1 小时（UTC 整点）自动重新抓取、重新生成、自动提交。你只需在 Clash 里开启「订阅自动更新」，节点就会保持最新。
+
+> 站大爷有频率限制：每小时抓一次，偶尔某次可能触发它的 WAF 而抓不到节点。这时脚本会**保留上一份配置**（不会清空），等下一个整点重试。如果连续多次更新后节点数长期不刷新，可把 cron 改回 `0 */3 * * *`（每 3 小时）降频。
 
 想改频率：编辑 `.github/workflows/update.yml` 里的 cron 表达式。
 
